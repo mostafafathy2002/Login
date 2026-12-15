@@ -151,3 +151,23 @@ body{
         width: 360px;
     }
 }
+
+.form input.is-invalid{
+    border-color: #d92d20;
+}
+
+.form-status{
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+    color: #2a3444;
+}
+
+.form-status.is-error{
+    color: #d92d20;
+}
+
+.form-status.is-info{
+    color: #216ce7;
+}

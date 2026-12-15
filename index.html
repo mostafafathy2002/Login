@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="Login.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>SignUp</title>
 </head>
 <body>
@@ -15,16 +16,79 @@
         <i class='bx bx-bitcoin'></i>
     </div>
     <h2>Create Account</h2>
-    <form  class="form">
-        <input type="text" placeholder="Name">
-        <input type="Email" placeholder="Email">
-        <input type="Password" placeholder="Password">
+    <form class="form" id="signupForm" novalidate>
+        <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" required>
+        <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+        <input type="password" id="password" name="password" placeholder="Password" autocomplete="new-password" required>
         <button type="submit">SIGN UP</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
     <footer>
-        Existing users, sign in 
-        <a href="#">Here</a> 
+        Existing users, sign in
+        <a href="#" id="signInLink">Here</a>
     </footer>
+    <script>
+        // This page is a front-end demo: there is no server, so nothing is
+        // submitted anywhere. The form checks the input and says so plainly.
+        const form = document.getElementById("signupForm");
+        const status = document.getElementById("formStatus");
+        const signInLink = document.getElementById("signInLink");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        function setStatus(message, kind) {
+            status.textContent = message;
+            status.className = "form-status" + (kind ? " is-" + kind : "");
+        }
+
+        function markInvalid(input, invalid) {
+            input.classList.toggle("is-invalid", invalid);
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const password = document.getElementById("password");
+            const problems = [];
+
+            if (!name.value.trim()) {
+                markInvalid(name, true);
+                problems.push("Please enter your name.");
+            } else {
+                markInvalid(name, false);
+            }
+
+            if (!emailPattern.test(email.value.trim())) {
+                markInvalid(email, true);
+                problems.push("Please enter a valid email address.");
+            } else {
+                markInvalid(email, false);
+            }
+
+            if (password.value.length < 8) {
+                markInvalid(password, true);
+                problems.push("Please use at least 8 characters for your password.");
+            } else {
+                markInvalid(password, false);
+            }
+
+            if (problems.length > 0) {
+                setStatus(problems.join(" "), "error");
+                return;
+            }
+
+            setStatus(
+                "Everything looks valid, but this page has no backend yet, so no account was created.",
+                "info"
+            );
+        });
+
+        signInLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            setStatus("There is no sign-in page yet. This page is a front-end demo only.", "info");
+        });
+    </script>
     </div>
 </body>
 </html>
